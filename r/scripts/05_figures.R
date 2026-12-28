@@ -53,7 +53,7 @@ if (file.exists(results_dir("extension_rejections.csv"))) {
         scale_scenario_rows(df$scenario) +
         scale_series(mode, levels_used) +
         ggplot2::scale_shape_manual(values = c(16, 17, 4), breaks = levels_used) +
-        ggplot2::scale_x_continuous(limits = c(0, 1), breaks = c(0, 0.05, 0.25, 0.5, 0.75, 1), labels = c("0", ".05", ".25", ".5", ".75", "1")) +
+        ggplot2::scale_x_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.75, 1), labels = c(".05", ".25", ".5", ".75", "1")) +
         ggplot2::labs(
           title = sprintf("%s symmetry test: rejection rate at the 5%% level", tools::toTitleCase(tst)),
           subtitle = "Re-run: 1,000 replications per scenario, 95% Monte Carlo interval; thesis: 100 replications",
@@ -88,11 +88,11 @@ if (file.exists(results_dir("power_curves.csv"))) {
         ggplot2::geom_hline(yintercept = 0.05, colour = theme_inks[[mode]]$neutral, linetype = "dashed", linewidth = 0.4) +
         ggplot2::geom_line(linewidth = 0.7) +
         ggplot2::geom_point(size = 1.8) +
-        ggplot2::facet_wrap(~ .data$scenario, ncol = 4) +
+        ggplot2::facet_wrap(~ .data$scenario, ncol = 4, labeller = ggplot2::as_labeller(function(s) ifelse(s == "A8", "A8 (S5 for the angular test)", s))) +
         scale_series(mode, levels_used) +
         ggplot2::scale_shape_manual(values = c(16, 17, 15, 1, 2), breaks = levels_used) +
         ggplot2::scale_x_continuous(trans = "log2", breaks = unique(df$n)) +
-        ggplot2::scale_y_continuous(limits = c(0, 1), breaks = c(0, 0.05, 0.5, 1), labels = c("0", ".05", ".5", "1")) +
+        ggplot2::scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.75, 1), labels = c(".05", ".25", ".5", ".75", "1")) +
         ggplot2::guides(colour = ggplot2::guide_legend(nrow = 2), shape = ggplot2::guide_legend(nrow = 2)) +
         ggplot2::labs(
           title = sprintf("Rejection rate against sample size, d = %d", dd),
@@ -138,7 +138,7 @@ if (file.exists(results_dir("comparison_rejections.csv"))) {
         scale_scenario_rows(df$scenario) +
         scale_series(mode, used) +
         ggplot2::scale_shape_manual(values = c(16, 17), breaks = used) +
-        ggplot2::scale_x_continuous(limits = c(0, 1), breaks = c(0, 0.05, 0.25, 0.5, 0.75, 1), labels = c("0", ".05", ".25", ".5", ".75", "1")) +
+        ggplot2::scale_x_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.75, 1), labels = c(".05", ".25", ".5", ".75", "1")) +
         ggplot2::labs(
           title = sprintf("%s: thesis test and an established test on the same samples", fam),
           subtitle = "400 replications per scenario, 95% Monte Carlo interval; A8 is S5 for the angular tests",
