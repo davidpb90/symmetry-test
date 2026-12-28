@@ -6,6 +6,20 @@ for (f in list.files("R", full.names = TRUE)) source(f)
 
 panel_label <- function(d, n) sprintf("d = %d, n = %d", as.integer(d), as.integer(n))
 
+scenario_order <- rev(c(paste0("S", 1:6), paste0("A", 1:8)))
+
+#' Vertical position of a point: its scenario row, shifted per series so
+#' that the series of one scenario sit side by side.
+row_position <- function(scenario, series) {
+  k <- nlevels(series)
+  match(scenario, scenario_order) + 0.25 * ((k + 1) / 2 - as.integer(series))
+}
+
+scale_scenario_rows <- function(present) {
+  rows <- which(scenario_order %in% present)
+  ggplot2::scale_y_continuous(breaks = rows, labels = scenario_order[rows], minor_breaks = NULL)
+}
+
 # Thesis tables against the 1,000-replication re-run (with 95% Monte Carlo
 # intervals) and the 2016 script's steps
 if (file.exists(results_dir("extension_rejections.csv"))) {
@@ -23,19 +37,20 @@ if (file.exists(results_dir("extension_rejections.csv"))) {
     df <- dplyr::bind_rows(rerun, code, thesis) |>
       dplyr::mutate(
         panel = panel_label(.data$d, .data$n),
-        scenario = factor(.data$scenario, levels = rev(c(paste0("S", 1:6), paste0("A", 1:8)))),
-        series = factor(.data$series, levels = c("Re-run, thesis method", "Re-run, 2016 script's steps", "Thesis (2014)"))
+        series = factor(.data$series, levels = c("Re-run, thesis method", "Re-run, 2016 script's steps", "Thesis (2014)")),
+        row = row_position(.data$scenario, .data$series)
       )
     levels_used <- levels(droplevels(df$series))
     save_figure(function(mode) {
-      ggplot2::ggplot(df, ggplot2::aes(.data$rejection, .data$scenario, colour = .data$series, shape = .data$series)) +
+      ggplot2::ggplot(df, ggplot2::aes(.data$rejection, .data$row, colour = .data$series, shape = .data$series)) +
         ggplot2::geom_vline(xintercept = 0.05, colour = theme_inks[[mode]]$neutral, linetype = "dashed", linewidth = 0.4) +
-        ggplot2::geom_errorbarh(
+        ggplot2::geom_errorbar(
           ggplot2::aes(xmin = pmax(0, .data$rejection - 1.96 * .data$mc_se), xmax = pmin(1, .data$rejection + 1.96 * .data$mc_se)),
-          height = 0, na.rm = TRUE
+          width = 0, orientation = "y", na.rm = TRUE
         ) +
-        ggplot2::geom_point(size = 2.2, position = ggplot2::position_dodge(width = 0.5)) +
+        ggplot2::geom_point(size = 2.2) +
         ggplot2::facet_wrap(~ .data$panel) +
+        scale_scenario_rows(df$scenario) +
         scale_series(mode, levels_used) +
         ggplot2::scale_shape_manual(values = c(16, 17, 4), breaks = levels_used) +
         ggplot2::scale_x_continuous(limits = c(0, 1), breaks = c(0, 0.05, 0.25, 0.5, 0.75, 1), labels = c("0", ".05", ".25", ".5", ".75", "1")) +
@@ -108,18 +123,19 @@ if (file.exists(results_dir("comparison_rejections.csv"))) {
     df <- dplyr::filter(cmp, .data$family == fam) |>
       dplyr::mutate(
         series = factor(.data$series, levels = levels_used),
-        scenario = factor(.data$scenario, levels = rev(c(paste0("S", 1:6), paste0("A", 1:8))))
+        row = row_position(.data$scenario, droplevels(.data$series))
       )
     used <- levels(droplevels(df$series))
     save_figure(function(mode) {
-      ggplot2::ggplot(df, ggplot2::aes(.data$rejection, .data$scenario, colour = .data$series, shape = .data$series)) +
+      ggplot2::ggplot(df, ggplot2::aes(.data$rejection, .data$row, colour = .data$series, shape = .data$series)) +
         ggplot2::geom_vline(xintercept = 0.05, colour = theme_inks[[mode]]$neutral, linetype = "dashed", linewidth = 0.4) +
-        ggplot2::geom_errorbarh(
+        ggplot2::geom_errorbar(
           ggplot2::aes(xmin = pmax(0, .data$rejection - 1.96 * .data$mc_se), xmax = pmin(1, .data$rejection + 1.96 * .data$mc_se)),
-          height = 0, position = ggplot2::position_dodge(width = 0.5)
+          width = 0, orientation = "y"
         ) +
-        ggplot2::geom_point(size = 2.2, position = ggplot2::position_dodge(width = 0.5)) +
+        ggplot2::geom_point(size = 2.2) +
         ggplot2::facet_wrap(~ .data$panel) +
+        scale_scenario_rows(df$scenario) +
         scale_series(mode, used) +
         ggplot2::scale_shape_manual(values = c(16, 17), breaks = used) +
         ggplot2::scale_x_continuous(limits = c(0, 1), breaks = c(0, 0.05, 0.25, 0.5, 0.75, 1), labels = c("0", ".05", ".25", ".5", ".75", "1")) +
