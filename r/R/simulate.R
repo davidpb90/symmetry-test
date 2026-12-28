@@ -34,7 +34,8 @@ run_replication <- function(scenario, d, n, tests, B, B_compare = B, seed) {
 #' Run a design of Monte Carlo cells in parallel.
 #'
 #' Replication r of cell i uses seed base_seed + 100000 * i + r, so any cell
-#' can be re-run on its own.
+#' can be re-run on its own. Stage base seeds are 10^7 apart (stage k uses
+#' k * 10^7), so no two stages share a seed.
 #'
 #' @param design tibble with columns cell (integer id), scenario, d, n,
 #'   tests (list column), B, B_compare, reps

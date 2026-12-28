@@ -12,7 +12,7 @@ for (f in list.files("R", full.names = TRUE)) source(f)
 
 reps <- as.integer(Sys.getenv("SYMTEST_REPS", "400"))
 b_compare <- as.integer(Sys.getenv("SYMTEST_B_COMPARE", "200"))
-seed <- 2014003L
+seed <- 30000000L
 tests <- c("central", "angular", "hkm", "dgc")
 design <- thesis_design(reps, tests, tests, extra = "S6") |>
   dplyr::mutate(B_compare = b_compare)

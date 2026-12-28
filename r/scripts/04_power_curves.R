@@ -10,7 +10,7 @@
 for (f in list.files("R", full.names = TRUE)) source(f)
 
 reps <- as.integer(Sys.getenv("SYMTEST_REPS", "500"))
-seed <- 2014004L
+seed <- 40000000L
 grid <- list(
   `2` = list(n = c(25, 50, 100, 200, 400), B = 500, scenarios = c("S3", "A2", "A3", "A5", "A7", "A8", "S6")),
   `5` = list(n = c(25, 50, 100, 200), B = 200, scenarios = c("S3", "A2", "A3", "A5", "A8", "S6"))

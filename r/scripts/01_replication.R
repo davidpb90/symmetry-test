@@ -8,7 +8,7 @@
 for (f in list.files("R", full.names = TRUE)) source(f)
 
 reps <- as.integer(Sys.getenv("SYMTEST_REPS", "100"))
-seed <- 2014001L
+seed <- 10000000L
 tests_d2 <- c("central", "angular", "code2016_central", "code2016_angular")
 tests_d5 <- c("central", "angular")
 design <- thesis_design(reps, tests_d2, tests_d5)

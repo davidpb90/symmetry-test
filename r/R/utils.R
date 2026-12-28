@@ -11,9 +11,10 @@ n_cores <- function() {
 #' instead of silently returning try-error objects.
 mc_map <- function(x, f) {
   out <- parallel::mclapply(x, f, mc.cores = n_cores(), mc.preschedule = FALSE)
-  bad <- vapply(out, inherits, logical(1), what = "try-error")
+  # a worker that dies (signal, out of memory) leaves NULL, not a try-error
+  bad <- vapply(out, function(o) is.null(o) || inherits(o, "try-error"), logical(1))
   if (any(bad)) {
-    stop(sum(bad), " of ", length(out), " jobs failed; first error: ", out[[which(bad)[1]]])
+    stop(sum(bad), " of ", length(out), " jobs failed; first error: ", format(out[[which(bad)[1]]]))
   }
   out
 }

@@ -166,6 +166,9 @@ quadratic_decisions <- function(nu, boot, alpha, variants, basis) {
 #' Factor that turns each standard multivariate Legendre product into an
 #' orthonormal one: prod_i sqrt((2 a_i + 1) / 2).
 orthonormal_scale <- function(basis) {
+  if (identical(basis$normalise, "orthonormal")) {
+    return(rep(1, nrow(basis$terms)))
+  }
   apply(basis$terms, 1, function(a) prod(sqrt((2 * a + 1) / 2)))
 }
 

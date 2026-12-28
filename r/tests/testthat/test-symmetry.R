@@ -61,6 +61,7 @@ test_that("the inverse and orthonormal variants are consistent", {
   b <- symmetry_test(x, "central", basis = legendre_basis(2, 3, normalise = "orthonormal"), B = 200)
   expect_equal(a$statistic[a$variant == "inverse"], b$statistic[b$variant == "inverse"])
   expect_equal(a$statistic[a$variant == "orthonormal"], b$statistic[b$variant == "thesis"])
+  expect_equal(b$statistic[b$variant == "orthonormal"], b$statistic[b$variant == "thesis"])
 })
 
 test_that("both tests detect a strongly asymmetric sample", {
