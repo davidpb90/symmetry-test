@@ -10,7 +10,7 @@
 # Run from the r/ folder: Rscript scripts/03_comparison.R
 for (f in list.files("R", full.names = TRUE)) source(f)
 
-reps <- as.integer(Sys.getenv("SYMTEST_REPS", "400"))
+reps <- as.integer(Sys.getenv("SYMTEST_REPS", "200"))
 b_compare <- as.integer(Sys.getenv("SYMTEST_B_COMPARE", "200"))
 seed <- 30000000L
 tests <- c("central", "angular", "hkm", "dgc")
@@ -18,7 +18,18 @@ design <- thesis_design(reps, tests, tests, extra = "S6") |>
   dplyr::mutate(B_compare = b_compare)
 
 started <- Sys.time()
-res <- run_design(design, seed) |> angular_names()
+dir.create("cache", showWarnings = FALSE)
+res <- purrr::map(seq_len(nrow(design)), function(i) {
+  path <- file.path("cache", sprintf("03_comparison_cell%02d_reps%d.rds", design$cell[i], reps))
+  if (file.exists(path)) {
+    return(readRDS(path))
+  }
+  out <- run_design(design[i, ], seed)
+  saveRDS(out, path)
+  out
+}) |>
+  purrr::list_rbind() |>
+  angular_names()
 summary <- summarise_rejections(res)
 write_result(summary, "comparison_rejections.csv")
 

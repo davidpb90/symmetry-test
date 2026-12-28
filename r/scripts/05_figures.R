@@ -141,7 +141,7 @@ if (file.exists(results_dir("comparison_rejections.csv"))) {
         ggplot2::scale_x_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.75, 1), labels = c(".05", ".25", ".5", ".75", "1")) +
         ggplot2::labs(
           title = sprintf("%s: thesis test and an established test on the same samples", fam),
-          subtitle = "400 replications per scenario, 95% Monte Carlo interval; A8 is S5 for the angular tests",
+          subtitle = "200 replications per scenario, 95% Monte Carlo interval; A8 is S5 for the angular tests",
           x = "Rejection rate", y = NULL
         ) +
         theme_sym(mode)
