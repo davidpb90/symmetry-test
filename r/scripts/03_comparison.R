@@ -20,7 +20,13 @@ design <- thesis_design(reps, tests, tests, extra = "S6") |>
 started <- Sys.time()
 dir.create("cache", showWarnings = FALSE)
 res <- purrr::map(seq_len(nrow(design)), function(i) {
-  path <- file.path("cache", sprintf("03_comparison_cell%02d_reps%d.rds", design$cell[i], reps))
+  # the key holds every setting of the cell; delete cache/ after changing
+  # the test code
+  key <- with(design[i, ], sprintf(
+    "03_comparison_%s_d%d_n%d_B%d_Bc%d_reps%d_seed%d.rds",
+    scenario, d, n, B, B_compare, reps, seed + 100000L * cell
+  ))
+  path <- file.path("cache", key)
   if (file.exists(path)) {
     return(readRDS(path))
   }

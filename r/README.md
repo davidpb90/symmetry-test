@@ -306,10 +306,12 @@ sizes, HKM and DGC with 200 sign-change samples each.
   the thesis test in d = 2. Both resample by central sign flips; DGC centres
   at the half-space median, the centre of angular symmetry, while the
   thesis test centres at the mean.
-- The thesis-test columns agree with the 1,000-replication run of stage 2
-  within Monte Carlo error in 71 of 72 cells (|z| < 2.5); the exception is
-  S4, central test, n = 200: 0.045 here against 0.109 in stage 2
-  (z = -2.75 with the standard error at the stage-2 rate).
+- The thesis-test columns are an independent check of stage 2 (different
+  seeds). With z = (p3 - p2) / sqrt(p2 (1 - p2) (1/200 + 1/1000)), p2 the
+  stage-2 rate, 69 of the 72 cells have |z| < 2.5; the other three are all
+  at n = 200, d = 2: A2 angular (0.34 against 0.25, z = 2.6), A4 central
+  (0.93 against 0.96, z = -2.7) and S4 central (0.045 against 0.109,
+  z = -2.7). About one such cell would be expected by chance.
 
 ![Comparison, central symmetry](results/figures/comparison_central_light.png)
 
