@@ -68,19 +68,78 @@
       "alpha": 0.05,
       "grid": {
         "2": {
-          "n": [25, 50, 100, 200, 400],
+          "n": [
+            25,
+            50,
+            100,
+            200,
+            400
+          ],
           "B": 500,
-          "scenarios": ["S3", "A2", "A3", "A5", "A7", "A8", "S6"]
+          "scenarios": [
+            "S3",
+            "A2",
+            "A3",
+            "A5",
+            "A7",
+            "A8",
+            "S6"
+          ]
         },
         "5": {
-          "n": [25, 50, 100, 200],
+          "n": [
+            25,
+            50,
+            100,
+            200
+          ],
           "B": 200,
-          "scenarios": ["S3", "A2", "A3", "A5", "A8", "S6"]
+          "scenarios": [
+            "S3",
+            "A2",
+            "A3",
+            "A5",
+            "A8",
+            "S6"
+          ]
         }
       },
       "hkm_sign_change_samples": 200,
       "seed": "40000000 + 100000 * cell + replication",
       "minutes": 123.6
+    },
+    "03_comparison": {
+      "finished": "2026-12-29T01:35:53+0100",
+      "reps": 200,
+      "alpha": 0.05,
+      "settings": [
+        {
+          "d": 2,
+          "n": 100,
+          "B": 1000
+        },
+        {
+          "d": 2,
+          "n": 200,
+          "B": 1000
+        },
+        {
+          "d": 5,
+          "n": 50,
+          "B": 200
+        }
+      ],
+      "extra_scenarios": "S6",
+      "hkm": {
+        "a": 1,
+        "sign_change_samples": 200
+      },
+      "dgc": {
+        "reference_samples": 200,
+        "depth": "mrfDepth::hdepthmedian: exact for d = 2, random directions for d = 5"
+      },
+      "seed": "30000000 + 100000 * cell + replication",
+      "minutes": 135.3
     }
   }
 }

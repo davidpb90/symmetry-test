@@ -57,15 +57,22 @@ power. Monte Carlo standard errors (SE) are sqrt(p(1 - p)/R).
   bootstrap symmetrises the data centrally, so its samples come from a
   centrally symmetric distribution, while under the angular null only the
   directions are symmetric; S5 = A8 is centrally symmetric in d = 2 and
-  cannot show this. In d = 5, S6 is rejected at 0.005, while S5 (A8, which
-  in d = 5 is not angularly symmetric about its mean) is rejected at 0.34.
+  cannot show this. In d = 5, S6 is rejected at 0.005, while S5 (A8) is
+  rejected at 0.34, and with probability 0.95 at n = 100 (stage 4).
 - **The 2016 script's steps do not reproduce the thesis tables either.**
   Run on the same samples, they give much lower power for most
   alternatives (central, d = 2, n = 100: A2 0.01, A5 0.04) and levels near
   0, consistent with the inflated bootstrap values of difference 4. They
-  over-reject S4 for both tests (central 0.30, angular 0.93 at n = 100; the
-  angular one centres at the coordinate-wise median, which for this
-  mixture lies between the two components).
+  over-reject S4 for both tests (central 0.30, angular 0.93 at n = 100). For
+  the angular test this follows from the median centre: in a sample from
+  the two-component mixture, one component usually holds more points, so
+  the coordinate-wise median falls inside that component rather than near
+  the centre of symmetry.
+- **Established tests** (stage 3, same samples): for central symmetry the
+  Henze-Klar-Meintanis test is more powerful than the thesis test in almost
+  every setting; for angular symmetry the thesis test is more powerful than
+  the Dutta-Ghosh-Chaudhuri depth test, but the depth test comes much
+  closer to the nominal level for S6 (0.10-0.13 against 0.36-0.38).
 
 ### Replication: Tables 5.1-5.8
 
@@ -191,7 +198,7 @@ bootstrap samples:
 - The inverse weight nu' C^+ nu has less power than the thesis's
   nu' C nu for the central test in d = 2 (A2, n = 100: 0.25) and none in
   d = 5 (rejection rate 0 to 0.005 for every alternative): 200 bootstrap
-  samples estimate a 40 x 40 covariance matrix (35 of rank) too poorly to
+  samples estimate a 40 x 40 covariance matrix (of rank 35) too poorly to
   invert. For the angular test in d = 2 it is more powerful (A2, n = 200:
   0.80 against 0.25; A5: 0.97 against 0.50) with levels between 0.01 and
   0.06.
@@ -218,14 +225,95 @@ test (thesis weighting), d = 2:
   range.
 - In d = 5 the central test reaches power 0.94 for A2 and 0.85 for A3 at
   n = 100 and 200; the angular test rejects S5 with probability 0.95 at
-  n = 100, again showing that A8 in d = 5 is not angularly symmetric about
-  its mean.
+  n = 100 and 1 at n = 200, so the test treats A8 in d = 5 as angularly
+  asymmetric about its mean.
 
 ![Power curves, d = 2](results/figures/power_curves_d2_light.png)
 
 ![Power curves, d = 5](results/figures/power_curves_d5_light.png)
 
-COMPARISON_PLACEHOLDER
+### Comparison with established tests
+
+`comparison_rejections.csv`: 200 replications per scenario (SE up to 0.035),
+all four tests on the same samples; the thesis tests with their bootstrap
+sizes, HKM and DGC with 200 sign-change samples each.
+
+**d = 2, n = 100**
+
+| Scenario | Central: thesis | Central: HKM | Angular: thesis | Angular: DGC |
+|---|---|---|---|---|
+| S1 | .08 | .06 | .03 | .04 |
+| S2 | .04 | .08 | .04 | .03 |
+| S3 | .03 | .09 | .06 | .02 |
+| S4 | .16 | .09 | .07 | .09 |
+| S6 | .71 | .97 | .38 | .10 |
+| A1 | .83 | 1.00 | .95 | .54 |
+| A2 | .70 | .85 | .12 | .06 |
+| A3 | .24 | .33 | .07 | .03 |
+| A4 | .85 | 1.00 | .93 | .49 |
+| A5 | .73 | .95 | .27 | .07 |
+| A6 | .76 | .56 | .58 | .55 |
+| A7 | .07 | .07 | .04 | .04 |
+| A8 = S5 | .12 | .07 | .03 | .01 |
+
+**d = 2, n = 200**
+
+| Scenario | Central: thesis | Central: HKM | Angular: thesis | Angular: DGC |
+|---|---|---|---|---|
+| S1 | .07 | .06 | .07 | .03 |
+| S2 | .04 | .04 | .03 | .02 |
+| S3 | .04 | .06 | .04 | .02 |
+| S4 | .04 | .04 | .03 | .04 |
+| S6 | .99 | 1.00 | .36 | .13 |
+| A1 | .95 | 1.00 | 1.00 | .94 |
+| A2 | .97 | .99 | .34 | .18 |
+| A3 | .61 | .68 | .11 | .04 |
+| A4 | .93 | 1.00 | 1.00 | .91 |
+| A5 | .95 | 1.00 | .48 | .22 |
+| A6 | .93 | .82 | .83 | .81 |
+| A7 | .10 | .10 | .06 | .07 |
+| A8 = S5 | .12 | .07 | .04 | .04 |
+
+**d = 5, n = 50**
+
+| Scenario | Central: thesis | Central: HKM | Angular: thesis | Angular: DGC |
+|---|---|---|---|---|
+| S1 | .06 | .03 | .01 | .04 |
+| S2 | .01 | .01 | .01 | .03 |
+| S3 | .02 | .02 | .01 | .03 |
+| S6 | .01 | .03 | .01 | .03 |
+| A1 | .90 | 1.00 | .87 | .42 |
+| A2 | .36 | .38 | .04 | .03 |
+| A3 | .05 | .07 | .01 | .03 |
+| A4 | .91 | 1.00 | .89 | .44 |
+| A5 | .56 | .68 | .12 | .04 |
+| A8 = S5 | .39 | 1.00 | .30 | .03 |
+
+- **Central symmetry: HKM is more powerful than the thesis test in almost
+  every setting** (d = 2, n = 100: A2 0.85 against 0.70, A5 0.95 against
+  0.73, S6 0.97 against 0.71; d = 5: A5 0.68 against 0.57). The exception
+  is A6, the far-apart mixture (0.56 against 0.76 at n = 100, 0.82 against
+  0.93 at n = 200). HKM's levels are between 0.06 and 0.09 in d = 2 at
+  n = 100 and between 0.005 and 0.025 in d = 5 at n = 50, so it is somewhat
+  liberal and somewhat conservative in those two settings. HKM rejects A8 in d = 5 in every sample.
+- **Angular symmetry: the thesis test is more powerful than DGC** against
+  every alternative in d = 2 except A7, where both stay near the level
+  (A5, n = 200: 0.49 against 0.22), and DGC has little power in d = 5 at
+  n = 50, where its depth is computed approximately (A1: 0.42 against
+  0.87).
+- **But DGC comes much closer to the nominal level for S6**, the
+  angular-but-not-central scenario: 0.10 and 0.13 against 0.38 and 0.36 for
+  the thesis test in d = 2. Both resample by central sign flips; DGC centres
+  at the half-space median, the centre of angular symmetry, while the
+  thesis test centres at the mean.
+- The thesis-test columns agree with the 1,000-replication run of stage 2
+  within Monte Carlo error in 71 of 72 cells (|z| < 2.5); the exception is
+  S4, central test, n = 200: 0.045 here against 0.109 in stage 2
+  (z = -2.75 with the standard error at the stage-2 rate).
+
+![Comparison, central symmetry](results/figures/comparison_central_light.png)
+
+![Comparison, angular symmetry](results/figures/comparison_angular_light.png)
 
 ### Compute
 
@@ -233,7 +321,7 @@ COMPARISON_PLACEHOLDER
 |---|---|---|---|
 | 1 Replication | 100 | thesis (1,000 / 200) | 7 min |
 | 2 Extension | 1,000 | thesis (1,000 / 200) | 85 min |
-| 3 Comparison | 200 | thesis; 200 for HKM and DGC | COMPARISON_TIME |
+| 3 Comparison | 200 | thesis; 200 for HKM and DGC | 2 h 15 min |
 | 4 Power curves | 500 | 500 (d = 2) / 200 (d = 5); 200 for HKM | 2 h 4 min |
 
 Stage 3 is reduced to 200 replications (a first run with 400 did not finish

@@ -8,16 +8,17 @@ panel_label <- function(d, n) sprintf("d = %d, n = %d", as.integer(d), as.intege
 
 scenario_order <- rev(c(paste0("S", 1:6), paste0("A", 1:8)))
 
-#' Vertical position of a point: its scenario row, shifted per series so
-#' that the series of one scenario sit side by side.
+#' Vertical position of a point: its row among the scenarios present,
+#' shifted per series so that the series of one scenario sit side by side.
 row_position <- function(scenario, series) {
   k <- nlevels(series)
-  match(scenario, scenario_order) + 0.25 * ((k + 1) / 2 - as.integer(series))
+  rows <- scenario_order[scenario_order %in% scenario]
+  match(scenario, rows) + 0.25 * ((k + 1) / 2 - as.integer(series))
 }
 
 scale_scenario_rows <- function(present) {
-  rows <- which(scenario_order %in% present)
-  ggplot2::scale_y_continuous(breaks = rows, labels = scenario_order[rows], minor_breaks = NULL)
+  rows <- scenario_order[scenario_order %in% present]
+  ggplot2::scale_y_continuous(breaks = seq_along(rows), labels = rows, minor_breaks = NULL)
 }
 
 # Thesis tables against the 1,000-replication re-run (with 95% Monte Carlo
